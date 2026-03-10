@@ -11,15 +11,6 @@ Standard data-driven thermal models trained on steady-state dynamometer data deg
 
 The model is trained and evaluated on the [Paderborn University PMSM Dataset](https://www.kaggle.com/datasets/wkirgsn/electric-motor-temperature), partitioned into source (steady-state) and target (dynamic) domains using K-means clustering.
 
-## Results
-
-| Metric | Source Domain | Target Domain |
-|--------|:------------:|:-------------:|
-| RMSE | 6.75 C | 9.55 C |
-| MAE | 5.33 C | 7.67 C |
-| R squared | 0.882 | 0.788 |
-
-Cross-domain degradation: 2.80 C RMSE gap.
 
 ## Architecture
 
@@ -66,15 +57,10 @@ dc-pinn-pmsm/
 |   |-- 01_dataset_exploration.ipynb
 |   |-- 02_domain_identification.ipynb
 |
-|-- data/
-|   |-- analysis/                   # Domain clustering metadata
-|   |-- processed/metadata.json     # Preprocessing configuration
-|
 |-- requirements.txt
 |-- README.md
 ```
 
-## Setup and Usage
 
 ### Prerequisites
 
@@ -109,8 +95,7 @@ We thank the Laboratory for Electrical Drives and Actuators at Paderborn Univers
 ## References
 
 1. W. Kirchgassner, O. Wallscheid, and J. Bocker, "Estimating Electric Motor Temperatures With Deep Residual Machine Learning," IEEE Trans. Power Electron., vol. 36, no. 7, pp. 7480-7488, 2021.
-2. M. Raissi, P. Perdikaris, and G. E. Karniadakis, "Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations," J. Comput. Phys., vol. 378, pp. 686-707, 2019.
-3. Paderborn University PMSM Dataset: https://www.kaggle.com/datasets/wkirgsn/electric-motor-temperature
+. Paderborn University PMSM Dataset: https://www.kaggle.com/datasets/wkirgsn/electric-motor-temperature
 
 ## License
 

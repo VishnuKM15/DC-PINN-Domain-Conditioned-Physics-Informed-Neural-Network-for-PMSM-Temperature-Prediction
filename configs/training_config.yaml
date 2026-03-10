@@ -1,12 +1,12 @@
 seed: 42
 
 training:
-  batch_size: 2048            # Massive batch size for H200
+  batch_size: 2048            # Massive batch size
   max_epochs: 80              # More epochs since training is fast
   num_workers: 8              # Use more CPU cores
   gradient_clip_val: 1.0
   early_stopping_patience: 15
-  precision: "bf16-mixed"     # Use Brain Float 16 (native to H200)
+  precision: "bf16-mixed"     # Use Brain Float 16
 
 optimizer:
   learning_rate: 0.002        # Higher LR for larger batch size
