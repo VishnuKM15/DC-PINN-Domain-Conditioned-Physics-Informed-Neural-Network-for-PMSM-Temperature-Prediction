@@ -95,7 +95,7 @@ We thank the Laboratory for Electrical Drives and Actuators at Paderborn Univers
 ## References
 
 1. W. Kirchgassner, O. Wallscheid, and J. Bocker, "Estimating Electric Motor Temperatures With Deep Residual Machine Learning," IEEE Trans. Power Electron., vol. 36, no. 7, pp. 7480-7488, 2021.
-. Paderborn University PMSM Dataset: https://www.kaggle.com/datasets/wkirgsn/electric-motor-temperature
+2. Paderborn University PMSM Dataset: https://www.kaggle.com/datasets/wkirgsn/electric-motor-temperature
 
 ## License
 
