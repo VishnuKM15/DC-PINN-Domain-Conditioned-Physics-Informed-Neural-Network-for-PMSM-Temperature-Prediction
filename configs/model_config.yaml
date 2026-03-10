@@ -1,0 +1,14 @@
+feature_extractor:
+  input_dim: 11
+  lstm_hidden_dim: 256        # Was 128 (Wider layers)
+  feature_dim: 128            # Was 64 (More features)
+  lstm_num_layers: 3          # Was 2 (Deeper network)
+  dropout: 0.3
+  attention_heads: 8          # Was 4 (Better attention)
+
+domain_encoder:
+  embed_dim: 32               # Was 16 (Richer domain representation)
+
+temperature_predictor:
+  hidden_dims: [64, 32]       # Was [32, 16] (Larger prediction head)
+  dropout: 0.2

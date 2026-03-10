@@ -1,0 +1,21 @@
+sequencing:
+  window_size: 100
+  stride: 20        # Keep stride=20 to prevent RAM crashes
+  
+features:
+  input_features: 
+    - 'u_d'
+    - 'u_q'
+    - 'i_d'
+    - 'i_q'
+    - 'motor_speed'
+    - 'torque'
+    - 'ambient'
+    - 'coolant'          # ADDED
+    - 'stator_winding'   # ADDED
+    - 'stator_tooth'     # ADDED
+    - 'stator_yoke'      # ADDED
+  target_feature: 'pm'
+
+splitting:
+  random_state: 42

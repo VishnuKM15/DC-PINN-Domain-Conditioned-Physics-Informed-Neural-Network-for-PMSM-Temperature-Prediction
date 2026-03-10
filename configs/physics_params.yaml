@@ -1,0 +1,71 @@
+# Motor Physical Parameters
+# Source: Paderborn PMSM specifications + Literature
+
+motor_specs:
+  type: "PMSM"
+  application: "EV Traction"
+  rated_power: 52000               # W (52 kW)
+  max_speed: 6000                  # RPM
+  max_torque: 260                  # Nm
+  pole_pairs: 4
+  cooling: "liquid"                # Water-glycol
+
+electrical:
+  stator_resistance: 0.047         # Ohm per phase
+  d_axis_inductance: 0.00037       # H (0.37 mH)
+  q_axis_inductance: 0.00055       # H (0.55 mH)
+  dc_link_voltage: 400             # V
+  peak_current: 200                # A
+
+thermal:
+  # Permanent Magnet
+  pm_mass: 0.8                     # kg
+  pm_specific_heat: 420            # J/(kg·K)
+  pm_thermal_capacitance: 336      # J/K (mass × specific_heat)
+  pm_thermal_resistance: 0.60      # K/W
+  
+  # Copper (windings)
+  copper_mass: 3.5                 # kg
+  copper_specific_heat: 385        # J/(kg·K)
+  
+  # Iron (core)
+  iron_mass: 12.0                  # kg
+  iron_specific_heat: 460          # J/(kg·K)
+
+heat_transfer:
+  natural_convection_coeff: 25     # W/(m²·K)
+  forced_convection_coeff: 500     # W/(m²·K) - liquid cooling
+  surface_area: 0.12               # m² (rotor surface)
+
+loss_coefficients:
+  # Copper losses
+  copper_temp_coeff: 0.00393       # per °C (copper resistance change)
+  reference_temp: 20               # °C
+  
+  # Iron losses
+  hysteresis_coeff: 100            # W/(T²·Hz)
+  eddy_current_coeff: 0.5          # W/(T²·Hz²)
+  flux_density: 0.8                # T (approximate for PM motor)
+  
+  # Mechanical losses
+  friction_coeff: 0.001            # Friction coefficient
+
+sampling:
+  sampling_rate: 2                 # Hz (from dataset)
+  time_step: 0.5                   # seconds (1/sampling_rate)
+  window_size: 300                 # samples (150 seconds)
+
+physics_loss:
+  temperature_threshold: 0.1       # °C/s - violation threshold
+  
+# Reference values for validation
+expected_losses:
+  copper_loss_range: [100, 5000]   # W
+  iron_loss_range: [50, 500]       # W
+  mechanical_loss_range: [10, 100] # W
+  
+temperature_limits:
+  ambient_min: 20                  # °C
+  ambient_max: 31                  # °C
+  pm_max_safe: 120                 # °C (before demagnetization)
+  pm_critical: 150                 # °C (damage threshold)
